@@ -1,0 +1,12 @@
+# Self-distillation run that produced the 9B weight-only result (75.9 / 20.6).
+# teacher and student are the same base model; the teacher gets the context
+# prompt, the student learns to match it without one.
+teacher_path: /path/to/qwen3.5-9b
+student_path: /path/to/qwen3.5-9b
+out_dir: adapters/sdpo_9b
+epochs: 4
+n_teacher: 2
+gen_batch: 8
+fail_weight: 2.0
+lora_rank: 16
+max_new: 1024

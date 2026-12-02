@@ -1,0 +1,49 @@
+{
+  "_note": "DEMO policy structures, abstracted from publicly filed SERFF forms. These are stand-ins for the kind of forms a real engagement would use. They are not a client's documents and they are not the full form text. Coverage/exclusion/limit values here are illustrative and simplified for the demo generator.",
+  "forms": [
+    {
+      "id": "tx_fair_plan_ho",
+      "name": "Texas FAIR Plan homeowners (dwelling) policy",
+      "line": "homeowners",
+      "source": "public SERFF filing (abstracted)",
+      "coverages": ["dwelling", "other structures", "personal property", "loss of use"],
+      "exclusions": ["flood", "earth movement", "ordinance or law", "neglect", "intentional loss"],
+      "deductible": {"type": "fixed", "default": 1000, "windstorm_hail": "separate percentage may apply"},
+      "eligibility_notes": ["last-resort market", "property must be insurable risk", "no duplicate coverage"],
+      "has_claims_phone": false
+    },
+    {
+      "id": "first_community_ho3",
+      "name": "First Community HO-3 homeowners policy",
+      "line": "homeowners",
+      "source": "public SERFF filing (abstracted)",
+      "coverages": ["dwelling", "other structures", "personal property", "loss of use", "personal liability", "medical payments"],
+      "exclusions": ["flood", "earth movement", "war", "nuclear hazard", "mold (sub-limited)"],
+      "deductible": {"type": "fixed", "default": 1000},
+      "eligibility_notes": ["owner-occupied", "replacement cost on dwelling"],
+      "has_claims_phone": false
+    },
+    {
+      "id": "iso_bop",
+      "name": "ISO business-owners (BOP) form",
+      "line": "commercial",
+      "source": "public ISO form family (abstracted)",
+      "coverages": ["building", "business personal property", "business income", "general liability"],
+      "exclusions": ["flood", "earthquake", "professional services", "auto"],
+      "deductible": {"type": "fixed", "default": 500, "coinsurance": 0.8},
+      "eligibility_notes": ["eligible class of business", "square-footage and receipts thresholds"],
+      "has_claims_phone": false
+    },
+    {
+      "id": "sf_tx_auto",
+      "name": "State Farm Texas personal auto policy",
+      "line": "auto",
+      "source": "public SERFF filing (abstracted)",
+      "coverages": ["liability", "collision", "comprehensive", "uninsured motorist", "PIP"],
+      "exclusions": ["racing", "intentional damage", "wear and tear", "livery use"],
+      "deductible": {"type": "fixed", "collision": 500, "comprehensive": 250},
+      "eligibility_notes": ["rated drivers listed", "garaging address in TX"],
+      "has_claims_phone": false
+    }
+  ]
+}

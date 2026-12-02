@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsp-insurance"
+version = "0.1.0"
+description = "Weight-space programming on P&C insurance QA: editing weights vs. carrying a context prompt."
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wsp = ["../data/demo/*.json", "../data/demo/*.jsonl"]

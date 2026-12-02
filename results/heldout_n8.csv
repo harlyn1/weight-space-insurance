@@ -1,0 +1,19 @@
+model,config,weight_edit,prompt,accuracy,severe,note
+4B,base,none,no,38.3,39.0,untouched model
+4B,context prompt,none,yes,75.5,20.7,the baseline everything is measured against
+4B,editor verdict-first edit,surgical,no,52.6,39.8,moves a non-fabrication obstacle; raises severe by forcing verdicts
+4B,facts-LoRA,lora,no,64.6,20.7,distilled knowledge; accuracy up but restraint not learned
+4B,SDPO,sdpo,no,71.1,24.1,strongest weight-only lever at 4B
+4B,SDPO + context,sdpo,yes,76.3,18.4,beats the prompt on both metrics
+4B,editor edit + SDPO,surgical+sdpo,no,70.8,22.5,composition arm: overlaps SDPO, does not stack
+4B,editor edit + SDPO + context,surgical+sdpo,yes,75.0,17.7,composition arm with prompt
+9B,base,none,no,40.1,35.6,untouched model
+9B,context prompt,none,yes,71.6,8.1,the 9B baseline
+9B,facts-LoRA,lora,no,70.9,23.0,weight-only
+9B,facts-LoRA + context,lora,yes,78.2,16.7,top open-model config; level with the ceiling on accuracy
+9B,SDPO,sdpo,no,75.9,20.6,weight-only SDPO beats the 9B prompt with no prompt at all
+9B,SDPO + context,sdpo,yes,77.0,17.1,best weight+prompt SDPO config
+9B,Sonnet editor edit,surgical,no,41.0,42.0,null: surgical editing did not scale to 9B
+frontier,Sonnet-5.5 (API),none,direct,78.1,1.9,reference ceiling, not a small-model result
+9B,SDPO fail_weight=4 (autoresearch arm 1),sdpo,no,73.5,22.4,"null: up-weighting failures did not reduce severe; severe is numeric-dominated"
+9B,SDPO fail_weight=4 + context,sdpo,yes,77.1,18.2,null arm with prompt

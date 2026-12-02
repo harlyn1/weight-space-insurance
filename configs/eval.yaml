@@ -1,0 +1,6 @@
+# Held-out evaluation settings used for the confirmed numbers.
+# The demo CLI runs greedy (n=1); these are the real protocol.
+items: data/heldout/heldout.jsonl   # not shipped; see data/README.md
+samples: 8
+max_new: 1024
+configs: [base, context, adapter, merged]

@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# models and training artifacts (never commit these)
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+adapters/
+outputs/
+runs/
+
+# the held-out split and any editor transcripts stay out of the repo on purpose
+data/heldout/
+data/transcripts/
+*.heldout.jsonl
+
+.DS_Store
+.ipynb_checkpoints/
